@@ -1,0 +1,9 @@
+services:
+  agent:
+    build: .
+    volumes:
+      - .:/app
+      - /var/run/docker.sock:/var/run/docker.sock # Optional: if we need to control docker from within (e.g. for potential future expansion)
+    env_file:
+      - .env
+    command: ["start"]
